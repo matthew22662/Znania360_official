@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: znaniya-360
+    runtime: node
+    plan: free
+    buildCommand: echo "No build step"
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.5
+      - key: TRANSCRIBE_MODEL
+        value: gpt-4o-mini-transcribe
